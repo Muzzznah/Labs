@@ -13,56 +13,21 @@ public class Main {
         boolean running = true;
 
         while (running){
-
-        }
-
-        while (true) {
-            boolean[] alp = new boolean[26];
-            boolean correctGuess = false;
-            String word = words[new Random().nextInt(words.length)];
-            char[] hiddenWord = new char[word.length()];
-
-            for (int i = 0; i < hiddenWord.length; i++){
-                hiddenWord[i] = '*';
-            }
-
-            int misses = 0;
-            while (new String(hiddenWord).contains("*")){
-                System.out.println("(Guess) Enter a letter in word: " + new String(hiddenWord) + " > ");
-                char guess = input.next().charAt(0);
-
-                int num = guess - 97;
-
-                if (alp[num] == true){
-                    System.out.println(guess + " is already guessed");
-                }else {
-                    for (int i = 0; i < word.length(); i++){
-                        if (word.charAt(i) == guess){
-                            hiddenWord[i] = guess;
-                            correctGuess = true;
-                        }
-                    }
+            switch (menu(input)){
+                case 1 -> playHangman("Programming Words", words, input);
+                case 2 -> playHangman("Animals Names", animals, input);
+                case 3 -> playHangman("Countries", countries, input);
+                case 4 -> {
+                        running = false;
+                        System.out.println("Thank You For Playing!");
                 }
-                alp[num] = true;
-
-                if (!correctGuess){
-                    System.out.println(guess + " is not in the word");
-                    misses++;
-                }
-            }
-
-            System.out.println("The word is " + word + ". You missed " + misses + " time(s).");
-            System.out.println("Do you want to guess another word? Enter y or n> ");
-            char response = input.next().toLowerCase().charAt(0);
-
-            if (response != 'y'){
-                break;
+                default -> System.out.println("Invalid input. Please try again!");
             }
 
         }
 
-        input.close();
-        System.out.println("Thank you for playing!");
+
+
 
 
     }
@@ -98,6 +63,49 @@ public class Main {
             while (new String(hidden).contains("*")){
                 System.out.println("(Guess) Enter a letter in word: " + new String(hidden) + " > ");
                 String token = safeNextToken(input);
+                if (token.isEmpty()){
+                    System.out.println("Please enter a letter (a-z) ");
+                    continue;
+                }
+
+                char guess = Character.toLowerCase(token.charAt(0));
+                if (guess < 'a' || guess > 'z'){
+                    System.out.println("Only letters a-z are allowed.");
+                    continue;
+                }
+
+                int idx = guess - 'a';
+                if (guessed[idx]){
+                    System.out.println(guess + " is already guessed");
+                    continue;
+                }
+
+                guessed[idx] = true;
+
+                boolean correctThisTurn = false;
+                for (int i = 0; i <word.length(); i++){
+                    if (word.charAt(i) == guess){
+                        hidden[i] = guess;
+                        correctThisTurn = true;
+                    }
+                }
+
+                if (!correctThisTurn){
+                    System.out.println(guess + " is not in the word");
+                    misses++;
+                }
+
+            }
+
+            System.out.println("The word is " + word + ". You missed " + misses + "time(s).");
+            char resp = safeNextToken(input).toLowerCase().charAt(0);
+            if (resp == 'y'){
+                continue;
+            } else if (resp == 'm') {
+                stayInTopic = false;
+            }else {
+                System.out.println("Thank You For Playing!");
+                System.exit(0);
             }
 
         }
