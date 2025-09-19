@@ -27,13 +27,34 @@ public class Main {
 
                 if (alp[num] == true){
                     System.out.println(guess + " is already guessed");
+                }else {
+                    for (int i = 0; i < word.length(); i++){
+                        if (word.charAt(i) == guess){
+                            hiddenWord[i] = guess;
+                            correctGuess = true;
+                        }
+                    }
                 }
+                alp[num] = true;
 
-
+                if (!correctGuess){
+                    System.out.println(guess + " is not in the word");
+                    misses++;
+                }
             }
 
+            System.out.println("The word is " + word + ". You missed " + misses + " time(s).");
+            System.out.println("Do you want to guess another word? Enter y or n> ");
+            char response = input.next().toLowerCase().charAt(0);
+
+            if (response != 'y'){
+                break;
+            }
 
         }
+
+        input.close();
+        System.out.println("Thank you for playing!");
 
 
     }
