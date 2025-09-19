@@ -23,6 +23,13 @@ public class Main {
                 System.out.println("(Guess) Enter a letter in word: " + new String(hiddenWord) + " > ");
                 char guess = input.next().charAt(0);
 
+                int num = guess - 97;
+
+                if (alp[num] == true){
+                    System.out.println(guess + " is already guessed");
+                }
+
+
             }
 
 
