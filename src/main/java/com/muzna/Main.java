@@ -10,7 +10,11 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+        boolean running = true;
 
+        while (running){
+
+        }
 
         while (true) {
             boolean[] alp = new boolean[26];
@@ -62,4 +66,21 @@ public class Main {
 
 
     }
+
+    private  static int menu(Scanner sc){
+        System.out.println();
+        System.out.println("==== Word Guess - Topic Menu ====");
+        System.out.println("1) Programming Words\n" +
+                "2) Animals\n " +
+                "3) Countries\n" +
+                "4) Exit\n" +
+                "Choose a topic (1-4): ");
+        String raw = sc.nextLine().trim();
+        try{
+            return Integer.parseInt(raw);
+        }catch (NumberFormatException e){
+            return -1;
+        }
+    }
+
 }
