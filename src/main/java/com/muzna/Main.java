@@ -4,9 +4,11 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
+    private static final String[] words = {"write", "that", "program", "java", "random", "words", "array", "object", "variable"};
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        String[] words = {"write", "that", "program", "java", "random", "words", "array", "object", "variable"};
+
 
         while (true) {
             boolean[] alp = new boolean[26];
