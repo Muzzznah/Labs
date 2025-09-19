@@ -83,4 +83,32 @@ public class Main {
         }
     }
 
+    private static void playHangman(String topisName, String[] words, Scanner input){
+        System.out.println("\n--- " + topisName + " ---");
+        boolean stayInTopic = true;
+        while (stayInTopic){
+            String word = words[new Random().nextInt(words.length)];
+            char[] hidden = new char[word.length()];
+
+            for (int i = 0; i < hidden.length; i++) hidden[i] = '*';
+
+            boolean[] guessed = new boolean[26];
+            int misses = 0;
+
+            while (new String(hidden).contains("*")){
+                System.out.println("(Guess) Enter a letter in word: " + new String(hidden) + " > ");
+                String token = safeNextToken(input);
+            }
+
+        }
+    }
+
+    private static String safeNextToken(Scanner sc){
+        String token = sc.nextLine().trim();
+        while (token.isEmpty()){
+            token = sc.nextLine().trim();
+        }
+        return token;
+    }
+
 }
