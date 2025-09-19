@@ -5,6 +5,8 @@ import java.util.Scanner;
 
 public class Main {
     private static final String[] words = {"write", "that", "program", "java", "random", "words", "array", "object", "variable"};
+    private static final String[] animals = {"tiger", "elephant", "giraffe", "kangaroo", "dolphin", "panda", "leopard", "zebra", "rhino"};
+    private static final String[] countries = {"canada", "pakistan", "brazil", "germany", "japan", "turkiye", "egypt", "france", "mexico"};
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
