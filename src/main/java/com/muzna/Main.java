@@ -36,7 +36,7 @@ public class Main {
         System.out.println();
         System.out.println("==== Word Guess - Topic Menu ====");
         System.out.println("1) Programming Words\n" +
-                "2) Animals\n " +
+                "2) Animals\n" +
                 "3) Countries\n" +
                 "4) Exit\n" +
                 "Choose a topic (1-4): ");
